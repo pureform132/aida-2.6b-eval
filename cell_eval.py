@@ -6,7 +6,10 @@ random.seed(7)
 
 def gen(prompt, n=400, temp=0.2):
     msgs = [{"role": "user", "content": prompt}]
-    ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
+    try:
+        ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", enable_thinking=False).to(model.device)
+    except TypeError:
+        ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
     with torch.no_grad():
         out = model.generate(ids, max_new_tokens=n, temperature=temp, do_sample=temp > 0, top_p=0.95)
     raw = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip()

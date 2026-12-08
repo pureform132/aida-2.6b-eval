@@ -36,3 +36,13 @@ Abre `aida_2_6b_eval_report.html` en el navegador para el informe con gráficos.
 ## Límites honestos
 
 Con 28 pruebas, cada una pesa 3.6%. La ventana de contexto de la prueba quedó limitada a ~500 tokens. El modelo es un 2.6B: mantiene la persona y la identidad, pero comete errores de idioma y no razona como un modelo grande.
+
+## AIDA-1.7B (Qwen3-1.7B) - en curso
+
+Segunda version, pensada para correr en un PC de 4 GB de RAM (Qwen3-1.7B, Apache-2.0).
+
+- Dataset grande: 2619 ejemplos (semillas + conversaciones encadenadas de 2-4 turnos), generado por `cell_bigdata.py`.
+- Entrenamiento: QLoRA 4-bit, 2 epocas, `cell_train_qwen.py` (llego al paso 700/1114 antes de agotarse la cuota gratuita de GPU de Colab el 2026-12-08).
+- Evaluacion comparativa: pendiente (`build_compare.py` la genera cuando haya resultados).
+
+Para retomarlo: conectar GPU en Colab y resumir desde checkpoint-700 en `/content/qwen_aida`.
