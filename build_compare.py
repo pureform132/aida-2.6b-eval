@@ -11,7 +11,7 @@ LFM = {
 
 QWEN = {
     "name": "AIDA-1.7B", "base": "Qwen3-1.7B", "runtime": "T4 15GB - QLoRA 4-bit",
-    "cats": {},  # se rellena tras la evaluacion
+    "cats": {"codigo": (1, 4), "contexto": (3, 3), "instrucciones": (0, 6), "matematicas": (4, 6), "agentico": (0, 3), "tool_calling": (0, 6)},
 }
 
 CAT_LABEL = {
